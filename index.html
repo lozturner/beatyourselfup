@@ -1,0 +1,3035 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beat Yourself Up™ — The UK's #1 Guilt Platform</title>
+    <meta name="description" content="The UK's premier self-flagellation platform for dads. Questionnaires, analysis, AI guilt bots, and the numbers you've been avoiding.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+/* ===== RESET & VARIABLES ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --navy: #0a1628;
+    --dark: #0f1f3a;
+    --darker: #070e1a;
+    --gold: #c8a84e;
+    --gold-light: #e8d48a;
+    --gold-dim: rgba(200, 168, 78, 0.15);
+    --cream: #f5f0e8;
+    --blood: #8b1a1a;
+    --blood-light: #c0392b;
+    --white: #ffffff;
+    --grey: #6b7b8d;
+    --light-grey: #e0ddd5;
+    --green-live: #00c853;
+    --red-pulse: #ff1744;
+    --card-bg: rgba(200, 168, 78, 0.04);
+    --card-border: rgba(200, 168, 78, 0.12);
+    --card-hover: rgba(200, 168, 78, 0.08);
+    --ad-border: rgba(200, 168, 78, 0.25);
+}
+
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--gold-light); }
+.accent { color: var(--gold); }
+.blood { color: var(--blood-light); }
+
+/* ===== ANIMATIONS ===== */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 4px var(--gold); }
+    50% { box-shadow: 0 0 16px var(--gold), 0 0 30px rgba(200, 168, 78, 0.3); }
+}
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes countPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+@keyframes flashGold {
+    0%, 100% { background: var(--gold); }
+    50% { background: var(--gold-light); box-shadow: 0 0 20px rgba(200, 168, 78, 0.5); }
+}
+
+/* ===== LIVE TICKER BAR ===== */
+.ticker-bar {
+    background: var(--darker);
+    border-bottom: 1px solid rgba(200, 168, 78, 0.15);
+    height: 32px;
+    overflow: hidden;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+}
+.ticker-live {
+    background: var(--red-pulse);
+    color: var(--white);
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    padding: 2px 8px;
+    margin-left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    z-index: 2;
+}
+.ticker-dot {
+    width: 6px; height: 6px;
+    background: var(--white);
+    border-radius: 50%;
+    animation: pulse 1.2s infinite;
+}
+.ticker-track {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+.ticker-content {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 40s linear infinite;
+    will-change: transform;
+}
+.ticker-item {
+    font-size: 0.72rem;
+    color: var(--gold);
+    padding: 0 2rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+.ticker-item span { color: var(--grey); margin-right: 0.5rem; }
+
+/* ===== NAV ===== */
+.main-nav {
+    position: fixed;
+    top: 32px; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(10, 22, 40, 0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200, 168, 78, 0.2);
+    height: 56px;
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+}
+.nav-left {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    min-width: 200px;
+}
+.nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+    white-space: nowrap;
+}
+.nav-strapline {
+    font-size: 0.55rem;
+    color: var(--grey);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+}
+.nav-tabs {
+    display: flex;
+    gap: 0;
+    list-style: none;
+    flex: 1;
+    justify-content: center;
+    overflow-x: auto;
+}
+.nav-tabs li a {
+    display: block;
+    padding: 0 1rem;
+    height: 56px;
+    line-height: 56px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey);
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+.nav-tabs li a:hover,
+.nav-tabs li a.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+}
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 200px;
+    justify-content: flex-end;
+}
+.nav-bell {
+    position: relative;
+    background: none;
+    border: none;
+    color: var(--grey);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+.nav-bell:hover { color: var(--gold); }
+.nav-bell-count {
+    position: absolute;
+    top: -6px; right: -8px;
+    background: var(--red-pulse);
+    color: white;
+    font-size: 0.55rem;
+    font-weight: 800;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.main-nav .nav-cta {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.4rem 1rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    animation: glow 3s infinite;
+}
+.main-nav .nav-cta:hover { background: var(--gold-light); color: var(--navy); }
+
+.mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+/* ===== HERO (compressed) ===== */
+.hero {
+    margin-top: 88px;
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+    background: linear-gradient(180deg, var(--dark) 0%, var(--navy) 100%);
+    position: relative;
+    overflow: hidden;
+}
+.hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(200, 168, 78, 0.06) 0%, transparent 70%);
+}
+.hero-content { position: relative; max-width: 700px; }
+.hero-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    padding: 0.25rem 1rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero-sub {
+    font-size: 1rem;
+    color: var(--grey);
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+    font-weight: 300;
+}
+.hero-cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.9rem 2.5rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    animation: glow 3s infinite;
+}
+.hero-cta-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+.hero-disclaimer {
+    margin-top: 1.2rem;
+    font-size: 0.7rem;
+    color: var(--grey);
+    font-style: italic;
+}
+
+/* Quick Stats Bar */
+.quick-stats {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1rem 2rem;
+    background: var(--darker);
+    border-top: 1px solid rgba(200, 168, 78, 0.1);
+    border-bottom: 1px solid rgba(200, 168, 78, 0.1);
+}
+.quick-stat {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--grey);
+    padding: 0.4rem 1rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+}
+.quick-stat strong {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+/* ===== CATEGORY FILTER BAR ===== */
+.category-bar {
+    padding: 1rem 2rem;
+    background: var(--navy);
+    border-bottom: 1px solid rgba(200, 168, 78, 0.08);
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+}
+.category-bar::-webkit-scrollbar { height: 0; }
+.category-pills {
+    display: inline-flex;
+    gap: 0.5rem;
+    list-style: none;
+}
+.cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 1rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--grey);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+.cat-pill:hover,
+.cat-pill.active {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: var(--card-hover);
+}
+.cat-pill .cat-icon { font-size: 0.85rem; }
+
+/* ===== MAIN CONTENT GRID ===== */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 1.5rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+/* ===== FEED ===== */
+.feed { display: flex; flex-direction: column; gap: 1.25rem; }
+
+/* Shared Card Base */
+.feed-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    transition: all 0.3s;
+    overflow: hidden;
+    animation: fadeInUp 0.4s ease both;
+}
+.feed-card:hover {
+    border-color: rgba(200, 168, 78, 0.25);
+    background: var(--card-hover);
+}
+.feed-card.hidden { display: none; }
+
+/* Card Header */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem 0.5rem;
+}
+.card-tag {
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    background: rgba(200, 168, 78, 0.12);
+    color: var(--gold);
+    border: 1px solid rgba(200, 168, 78, 0.2);
+}
+.card-tag.live {
+    background: rgba(0, 200, 83, 0.15);
+    color: var(--green-live);
+    border-color: rgba(0, 200, 83, 0.3);
+}
+.card-tag.promoted {
+    background: rgba(200, 168, 78, 0.2);
+    color: var(--gold-light);
+}
+.card-time {
+    font-size: 0.65rem;
+    color: var(--grey);
+}
+.card-live-dot {
+    width: 6px; height: 6px;
+    background: var(--green-live);
+    border-radius: 50%;
+    animation: pulse 1.2s infinite;
+}
+
+/* Article Cards */
+.card-body { padding: 0.5rem 1.25rem 1rem; }
+.card-body h3 {
+    font-size: 1.15rem;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+    color: var(--cream);
+}
+.card-body h3:hover { color: var(--gold); cursor: pointer; }
+.card-excerpt {
+    font-size: 0.85rem;
+    color: var(--grey);
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+}
+.card-meta {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.7rem;
+    color: var(--grey);
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid rgba(200, 168, 78, 0.06);
+}
+.card-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+/* Image Banner for cards */
+.card-banner {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+}
+.card-banner.bg-guilt { background: linear-gradient(135deg, var(--blood) 0%, var(--dark) 100%); }
+.card-banner.bg-data { background: linear-gradient(135deg, #1a3a5c 0%, var(--dark) 100%); }
+.card-banner.bg-money { background: linear-gradient(135deg, #2d4a1a 0%, var(--dark) 100%); }
+.card-banner.bg-xmas { background: linear-gradient(135deg, #5c1a1a 0%, #1a3a1a 100%); }
+.card-banner.bg-community { background: linear-gradient(135deg, #1a2a5c 0%, var(--dark) 100%); }
+.card-banner.bg-law { background: linear-gradient(135deg, #3a2a1a 0%, var(--dark) 100%); }
+
+/* ===== ODDS CARD (Bet365 style) ===== */
+.odds-card {
+    background: var(--darker);
+    border: 1px solid rgba(200, 168, 78, 0.2);
+}
+.odds-card:hover { border-color: var(--gold); }
+.odds-title {
+    padding: 1rem 1.25rem 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.odds-title h3 {
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: var(--cream);
+}
+.odds-market {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem 1.25rem;
+}
+.odds-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem 0.5rem;
+    background: rgba(200, 168, 78, 0.06);
+    border: 1px solid rgba(200, 168, 78, 0.15);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.odds-btn:hover, .odds-btn.selected {
+    background: rgba(200, 168, 78, 0.15);
+    border-color: var(--gold);
+}
+.odds-label {
+    font-size: 0.7rem;
+    color: var(--grey);
+    margin-bottom: 0.25rem;
+}
+.odds-value {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--gold);
+}
+
+/* ===== POLL CARD ===== */
+.poll-question {
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 1rem 1.25rem 0.75rem;
+    color: var(--cream);
+}
+.poll-options { padding: 0 1.25rem 1.25rem; }
+.poll-option {
+    display: flex;
+    align-items: center;
+    padding: 0.6rem 1rem;
+    margin-bottom: 0.5rem;
+    background: rgba(200, 168, 78, 0.04);
+    border: 1px solid rgba(200, 168, 78, 0.1);
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+.poll-option:hover { border-color: var(--gold); }
+.poll-option .poll-fill {
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    background: rgba(200, 168, 78, 0.1);
+    width: 0;
+    transition: width 0.8s ease;
+}
+.poll-option.voted .poll-fill { width: var(--fill); }
+.poll-option span {
+    position: relative;
+    z-index: 1;
+    font-size: 0.85rem;
+    flex: 1;
+}
+.poll-option .poll-pct {
+    position: relative;
+    z-index: 1;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+.poll-option.voted .poll-pct { opacity: 1; }
+.poll-option.poll-chosen { border-color: var(--gold); }
+
+/* ===== CONFESSION CARD ===== */
+.confession-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem 0.5rem;
+}
+.confession-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--gold);
+}
+.confession-user {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--cream);
+}
+.confession-time {
+    font-size: 0.65rem;
+    color: var(--grey);
+}
+.confession-body {
+    padding: 0 1.25rem 0.75rem;
+    font-size: 0.9rem;
+    color: var(--cream);
+    line-height: 1.7;
+    font-style: italic;
+}
+.confession-reactions {
+    display: flex;
+    gap: 0;
+    border-top: 1px solid rgba(200, 168, 78, 0.06);
+}
+.reaction-btn {
+    flex: 1;
+    padding: 0.6rem;
+    background: none;
+    border: none;
+    border-right: 1px solid rgba(200, 168, 78, 0.06);
+    color: var(--grey);
+    font-size: 0.75rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.reaction-btn:last-child { border-right: none; }
+.reaction-btn:hover { background: var(--card-hover); color: var(--gold); }
+.reaction-btn.reacted { color: var(--gold); background: rgba(200, 168, 78, 0.06); }
+
+/* ===== AD / EVENT CARD ===== */
+.feed-card.ad-card {
+    border: 1px dashed var(--ad-border);
+    background: rgba(200, 168, 78, 0.06);
+}
+.feed-card.ad-card:hover {
+    background: rgba(200, 168, 78, 0.1);
+    border-color: var(--gold);
+}
+.ad-card .card-tag.promoted { background: var(--gold); color: var(--navy); }
+.ad-body {
+    padding: 1.25rem;
+    text-align: center;
+}
+.ad-body h3 {
+    font-size: 1.2rem;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+}
+.ad-body .ad-detail {
+    font-size: 0.85rem;
+    color: var(--grey);
+    margin-bottom: 1rem;
+}
+.ad-body .ad-price {
+    font-size: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+.ad-cta {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.6rem 2rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.ad-cta:hover { background: var(--gold-light); }
+
+/* ===== DATA VIZ CARD ===== */
+.dataviz-card { padding: 1.5rem 1.25rem; }
+.dataviz-card h3 {
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: var(--cream);
+}
+.dataviz-card .dataviz-sub {
+    font-size: 0.75rem;
+    color: var(--grey);
+    margin-bottom: 1.25rem;
+}
+
+/* Bar Chart */
+.bar-chart { display: flex; flex-direction: column; gap: 0.6rem; }
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.bar-label {
+    font-size: 0.75rem;
+    color: var(--grey);
+    min-width: 90px;
+    text-align: right;
+}
+.bar-track {
+    flex: 1;
+    height: 24px;
+    background: rgba(200, 168, 78, 0.06);
+    position: relative;
+    overflow: hidden;
+}
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    width: 0;
+    transition: width 1.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 0.5rem;
+}
+.bar-fill.animated { width: var(--target); }
+.bar-fill.blood-fill { background: linear-gradient(90deg, var(--blood), var(--blood-light)); }
+.bar-val {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--navy);
+    white-space: nowrap;
+}
+
+/* Donut Chart */
+.donut-container {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+.donut {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--gold) 0% var(--seg1, 0%),
+        var(--blood-light) var(--seg1, 0%) var(--seg2, 0%),
+        var(--grey) var(--seg2, 0%) 100%
+    );
+    position: relative;
+    flex-shrink: 0;
+}
+.donut::after {
+    content: '';
+    position: absolute;
+    inset: 25%;
+    border-radius: 50%;
+    background: var(--navy);
+}
+.donut-legend { display: flex; flex-direction: column; gap: 0.5rem; }
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--grey);
+}
+.legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+/* Big Number Stat */
+.big-number-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+.big-number {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(200, 168, 78, 0.04);
+    border: 1px solid var(--card-border);
+}
+.big-number .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1.2;
+}
+.big-number .num.blood-num { color: var(--blood-light); }
+.big-number .num-label {
+    font-size: 0.65rem;
+    color: var(--grey);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.2rem;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    position: sticky;
+    top: 100px;
+    align-self: start;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+}
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--gold-dim); }
+
+.sidebar-widget {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    overflow: hidden;
+}
+.widget-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(200, 168, 78, 0.06);
+}
+.widget-title {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+.widget-body { padding: 1rem; }
+
+/* Guilt Slip Widget */
+.guilt-slip-empty {
+    text-align: center;
+    padding: 1.5rem 1rem;
+}
+.guilt-slip-empty p {
+    font-size: 0.85rem;
+    color: var(--grey);
+    margin-bottom: 1rem;
+}
+.guilt-slip-cta {
+    display: block;
+    width: 100%;
+    padding: 0.7rem;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    animation: flashGold 2s infinite;
+    transition: all 0.3s;
+}
+.guilt-slip-cta:hover { background: var(--gold-light); }
+
+.guilt-slip-score {
+    text-align: center;
+    display: none;
+}
+.guilt-slip-score .slip-index {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--blood-light);
+    line-height: 1;
+}
+.guilt-slip-score .slip-label {
+    font-size: 0.65rem;
+    color: var(--grey);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.2rem;
+}
+.guilt-slip-score .slip-details {
+    margin-top: 0.75rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+.slip-detail {
+    text-align: center;
+    padding: 0.4rem;
+    background: rgba(200, 168, 78, 0.04);
+}
+.slip-detail .slip-val {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+.slip-detail .slip-lbl {
+    font-size: 0.55rem;
+    color: var(--grey);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.slip-view-report {
+    display: block;
+    width: 100%;
+    margin-top: 0.75rem;
+    padding: 0.5rem;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.slip-view-report:hover { background: var(--gold); color: var(--navy); }
+
+/* Live Guilt Feed Widget */
+.live-feed-list { display: flex; flex-direction: column; gap: 0.5rem; }
+.live-feed-item {
+    font-size: 0.75rem;
+    color: var(--grey);
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(200, 168, 78, 0.04);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: slideInRight 0.4s ease;
+}
+.live-feed-item .feed-score {
+    font-weight: 800;
+    color: var(--blood-light);
+    min-width: 24px;
+}
+
+/* Trending Widget */
+.trending-list { display: flex; flex-direction: column; gap: 0; }
+.trending-item {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(200, 168, 78, 0.04);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.trending-item:hover { padding-left: 0.5rem; }
+.trending-item:hover .trending-text { color: var(--gold); }
+.trending-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold-dim);
+    min-width: 20px;
+}
+.trending-text {
+    font-size: 0.8rem;
+    color: var(--cream);
+    transition: color 0.3s;
+    line-height: 1.4;
+}
+
+/* AI Bot Mini Widget */
+.bot-mini-msg {
+    font-size: 0.8rem;
+    color: var(--grey);
+    line-height: 1.5;
+    font-style: italic;
+    margin-bottom: 0.75rem;
+}
+.bot-mini-open {
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid rgba(200, 168, 78, 0.2);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.bot-mini-open:hover { border-color: var(--gold); background: var(--card-hover); }
+
+/* Pro Upsell Widget */
+.sidebar-widget.pro-widget {
+    background: rgba(200, 168, 78, 0.06);
+    border-color: var(--gold);
+}
+.pro-widget-price {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.25rem;
+}
+.pro-widget-price span {
+    font-size: 0.9rem;
+    color: var(--grey);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+}
+.pro-widget-features {
+    list-style: none;
+    margin: 0.75rem 0;
+}
+.pro-widget-features li {
+    font-size: 0.75rem;
+    color: var(--grey);
+    padding: 0.25rem 0;
+}
+.pro-widget-features li::before { content: '\2713 '; color: var(--gold); font-weight: 700; }
+.pro-widget-cta {
+    display: block;
+    width: 100%;
+    padding: 0.7rem;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    animation: flashGold 2s infinite;
+    transition: all 0.3s;
+}
+.pro-widget-cta:hover { background: var(--gold-light); }
+.pro-widget-social {
+    text-align: center;
+    font-size: 0.65rem;
+    color: var(--grey);
+    font-style: italic;
+    margin-top: 0.5rem;
+}
+.pro-urgency {
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--red-pulse);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    animation: pulse 2s infinite;
+}
+
+/* Sidebar Ad */
+.sidebar-ad {
+    border: 1px dashed var(--ad-border);
+    text-align: center;
+    padding: 1.25rem;
+}
+.sidebar-ad h4 {
+    font-size: 0.9rem;
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+}
+.sidebar-ad p {
+    font-size: 0.75rem;
+    color: var(--grey);
+    margin-bottom: 0.75rem;
+}
+
+/* ===== AI GUILT BOT FULL SECTION ===== */
+.ai-section {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+}
+.ai-section-inner {
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: center;
+}
+.section-pre {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+}
+.ai-section h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin-bottom: 0.5rem;
+}
+.ai-section .section-sub {
+    color: var(--grey);
+    font-weight: 300;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+.ai-chat {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 1.5rem;
+    text-align: left;
+    max-height: 380px;
+    overflow-y: auto;
+    position: relative;
+}
+.ai-msg { margin-bottom: 1rem; animation: fadeInUp 0.4s ease; }
+.ai-msg-bot {
+    background: rgba(200, 168, 78, 0.06);
+    padding: 0.75rem 1rem;
+    border-radius: 2px 10px 10px 10px;
+    margin-right: 3rem;
+}
+.ai-msg-user {
+    background: rgba(139, 26, 26, 0.15);
+    padding: 0.75rem 1rem;
+    border-radius: 10px 2px 10px 10px;
+    margin-left: 3rem;
+    text-align: right;
+}
+.ai-msg-label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 0.2rem;
+    font-weight: 700;
+}
+.ai-msg-user .ai-msg-label { color: var(--blood-light); }
+.ai-msg p { font-size: 0.85rem; color: var(--cream); line-height: 1.5; }
+.ai-input-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+.ai-input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+}
+.ai-input:focus { outline: none; border-color: var(--gold); }
+.ai-input::placeholder { color: var(--grey); }
+.ai-send {
+    padding: 0.75rem 1.5rem;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.ai-send:hover { background: var(--gold-light); }
+
+.ai-lock-overlay {
+    display: none;
+    position: absolute; inset: 0;
+    background: rgba(10, 22, 40, 0.85);
+    backdrop-filter: blur(4px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    z-index: 5;
+}
+.ai-lock-overlay.visible { display: flex; }
+.ai-lock-overlay h4 { color: var(--gold); font-size: 1.1rem; margin-bottom: 0.3rem; }
+.ai-lock-overlay p { color: var(--grey); font-size: 0.8rem; margin-bottom: 0.75rem; }
+
+/* ===== PRO SECTION ===== */
+.pro-section {
+    padding: 4rem 1.5rem;
+    background: linear-gradient(180deg, var(--dark) 0%, var(--navy) 100%);
+    border-top: 1px solid rgba(200, 168, 78, 0.1);
+}
+.pro-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+.pro-inner h2 {
+    font-size: clamp(1.6rem, 3vw, 2.5rem);
+    margin-bottom: 0.5rem;
+}
+.pro-inner .section-sub {
+    color: var(--grey);
+    font-weight: 300;
+    margin-bottom: 1rem;
+}
+
+/* Testimonial Marquee */
+.testimonial-marquee {
+    overflow: hidden;
+    padding: 1rem 0;
+    margin-bottom: 2.5rem;
+    border-top: 1px solid rgba(200, 168, 78, 0.06);
+    border-bottom: 1px solid rgba(200, 168, 78, 0.06);
+}
+.testimonial-track {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 35s linear infinite;
+    will-change: transform;
+}
+.testimonial-item {
+    padding: 0 3rem;
+    font-size: 0.85rem;
+    color: var(--grey);
+    font-style: italic;
+}
+.testimonial-item strong { color: var(--gold); font-style: normal; }
+
+.pricing-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    max-width: 700px;
+    margin: 0 auto;
+}
+.pricing-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 2rem 1.5rem;
+    position: relative;
+    transition: all 0.3s;
+}
+.pricing-card:hover { border-color: rgba(200, 168, 78, 0.3); transform: translateY(-3px); }
+.pricing-card.featured {
+    border-color: var(--gold);
+    background: var(--card-hover);
+}
+.pricing-badge {
+    position: absolute;
+    top: -10px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.2rem 0.8rem;
+    font-size: 0.6rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+}
+.pricing-card h3 { font-size: 1.2rem; margin-bottom: 0.3rem; }
+.pricing-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+.pricing-price span {
+    font-size: 0.85rem;
+    color: var(--grey);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+}
+.pricing-features {
+    list-style: none;
+    margin: 1.25rem 0;
+    text-align: left;
+}
+.pricing-features li {
+    padding: 0.3rem 0;
+    font-size: 0.8rem;
+    color: var(--grey);
+    border-bottom: 1px solid rgba(200, 168, 78, 0.04);
+}
+.pricing-features li::before { content: '\2713 '; color: var(--gold); font-weight: 700; }
+.pricing-features li.locked::before { content: '\1F512 '; }
+.pricing-btn {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.pricing-btn:hover { background: var(--gold); color: var(--navy); }
+.pricing-card.featured .pricing-btn {
+    background: var(--gold);
+    color: var(--navy);
+}
+.pricing-card.featured .pricing-btn:hover { background: var(--gold-light); }
+
+.pro-countdown {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--grey);
+}
+.pro-countdown .countdown-val {
+    font-weight: 800;
+    color: var(--red-pulse);
+}
+
+/* ===== QUESTIONNAIRE OVERLAY ===== */
+.quiz-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(7, 14, 26, 0.97);
+    backdrop-filter: blur(8px);
+    overflow-y: auto;
+    padding: 2rem;
+}
+.quiz-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+.quiz-container {
+    max-width: 600px;
+    width: 100%;
+    margin-top: 4rem;
+    animation: fadeInUp 0.4s ease;
+}
+.quiz-close {
+    position: fixed;
+    top: 1.5rem; right: 1.5rem;
+    background: none;
+    border: 1px solid rgba(200, 168, 78, 0.2);
+    color: var(--grey);
+    width: 40px; height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    z-index: 2001;
+}
+.quiz-close:hover { border-color: var(--gold); color: var(--gold); }
+.quiz-header { text-align: center; margin-bottom: 2rem; }
+.quiz-header h2 { font-size: 1.8rem; margin-bottom: 0.3rem; }
+.quiz-header p { color: var(--grey); font-size: 0.9rem; }
+
+.q-progress { display: flex; gap: 0.25rem; margin-bottom: 2rem; }
+.q-progress-bar {
+    flex: 1; height: 3px;
+    background: rgba(200, 168, 78, 0.12);
+    transition: background 0.4s;
+}
+.q-progress-bar.active { background: var(--gold); }
+.q-progress-bar.done { background: var(--gold); }
+
+.q-step { display: none; animation: fadeInUp 0.3s ease; }
+.q-step.active { display: block; }
+.q-step label {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+.q-step .q-hint {
+    font-size: 0.75rem;
+    color: var(--grey);
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+.q-input {
+    width: 100%;
+    padding: 0.9rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--cream);
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+}
+.q-input:focus { outline: none; border-color: var(--gold); }
+.q-input::placeholder { color: var(--grey); }
+select.q-input { appearance: none; cursor: pointer; }
+select.q-input option { background: var(--navy); color: var(--cream); }
+
+.q-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.q-option {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 0.85rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+    color: var(--cream);
+}
+.q-option:hover, .q-option.selected {
+    border-color: var(--gold);
+    background: var(--card-hover);
+    color: var(--gold);
+}
+
+.q-nav { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+.q-btn {
+    flex: 1;
+    padding: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.q-btn-back {
+    background: transparent;
+    color: var(--grey);
+    border: 1px solid rgba(200, 168, 78, 0.15);
+}
+.q-btn-back:hover { border-color: var(--gold); color: var(--cream); }
+.q-btn-next { background: var(--gold); color: var(--navy); }
+.q-btn-next:hover { background: var(--gold-light); }
+
+/* Results inside overlay */
+.quiz-results { display: none; animation: fadeInUp 0.5s ease; }
+.quiz-results h3 { font-size: 1.6rem; text-align: center; margin-bottom: 0.3rem; }
+.quiz-results .results-sub {
+    text-align: center;
+    color: var(--grey);
+    font-style: italic;
+    font-size: 0.85rem;
+    margin-bottom: 2rem;
+}
+.guilt-score-box {
+    text-align: center;
+    padding: 1.5rem;
+    background: rgba(139, 26, 26, 0.1);
+    border: 1px solid rgba(192, 57, 43, 0.3);
+    margin-bottom: 2rem;
+}
+.guilt-score-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blood-light);
+    margin-bottom: 0.3rem;
+}
+.guilt-score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--blood-light);
+    line-height: 1;
+}
+.guilt-score-max { font-size: 1rem; color: var(--grey); }
+
+.result-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+.result-stat {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 1rem;
+    text-align: center;
+}
+.result-stat .rval {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+.result-stat .rlabel {
+    font-size: 0.65rem;
+    color: var(--grey);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.15rem;
+}
+.result-breakdown { margin-bottom: 2rem; }
+.result-breakdown h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+}
+.breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(200, 168, 78, 0.06);
+    font-size: 0.8rem;
+}
+.breakdown-item span:last-child { color: var(--blood-light); font-weight: 600; }
+
+.result-verdict {
+    background: rgba(200, 168, 78, 0.06);
+    border-left: 3px solid var(--gold);
+    padding: 1.25rem;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.7;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+.result-pro-cta {
+    display: block;
+    width: 100%;
+    padding: 0.9rem;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+}
+.result-pro-cta:hover { background: var(--gold-light); }
+
+/* ===== PRO MODAL ===== */
+.pro-modal {
+    display: none;
+    position: fixed; inset: 0;
+    z-index: 3000;
+    background: rgba(10, 22, 40, 0.92);
+    backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+}
+.pro-modal.open { display: flex; }
+.pro-modal-inner {
+    background: var(--dark);
+    border: 1px solid rgba(200, 168, 78, 0.3);
+    max-width: 460px;
+    width: 90%;
+    padding: 2.5rem;
+    text-align: center;
+    position: relative;
+    animation: fadeInUp 0.4s ease;
+}
+.pro-modal-close {
+    position: absolute;
+    top: 0.75rem; right: 0.75rem;
+    background: none;
+    border: none;
+    color: var(--grey);
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+.pro-modal-close:hover { color: var(--gold); }
+.pro-modal-inner h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.4rem;
+}
+.pro-modal-inner .modal-text {
+    color: var(--grey);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+.pro-modal-inner .modal-text-white {
+    color: var(--cream);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+.helplines {
+    text-align: left;
+    background: rgba(200, 168, 78, 0.06);
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    border-left: 3px solid var(--gold);
+}
+.helplines p {
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+}
+.helplines strong { color: var(--gold); }
+.helplines .hl-num { color: var(--cream); }
+.helplines .hl-note { color: var(--grey); font-size: 0.75rem; }
+.modal-footnote {
+    font-size: 0.75rem;
+    color: var(--grey);
+    font-style: italic;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    padding: 4rem 2rem 2rem;
+    border-top: 1px solid rgba(200, 168, 78, 0.1);
+    background: var(--darker);
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto 3rem;
+}
+.footer-brand .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+}
+.footer-brand .footer-tag {
+    font-size: 0.8rem;
+    color: var(--grey);
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+.footer-brand .footer-desc {
+    font-size: 0.75rem;
+    color: var(--grey);
+    line-height: 1.6;
+}
+.footer-col h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { padding: 0.2rem 0; }
+.footer-col a {
+    font-size: 0.8rem;
+    color: var(--grey);
+    transition: color 0.3s;
+}
+.footer-col a:hover { color: var(--gold); }
+
+.footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(200, 168, 78, 0.08);
+    text-align: center;
+}
+.footer-helplines {
+    background: rgba(200, 168, 78, 0.04);
+    border: 1px solid rgba(200, 168, 78, 0.1);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--cream);
+    line-height: 1.8;
+}
+.footer-helplines strong { color: var(--gold); }
+.footer-legal {
+    font-size: 0.65rem;
+    color: rgba(107, 123, 141, 0.5);
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+    .sidebar {
+        position: static;
+        max-height: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-tabs {
+        display: none;
+        position: absolute;
+        top: 56px; left: 0; right: 0;
+        flex-direction: column;
+        background: var(--navy);
+        padding: 0.5rem 0;
+        border-bottom: 1px solid rgba(200, 168, 78, 0.2);
+        list-style: none;
+        z-index: 999;
+    }
+    .nav-tabs.open { display: flex; }
+    .nav-tabs li a {
+        height: auto;
+        line-height: 2.5;
+        padding: 0 1.5rem;
+        border-bottom: none;
+    }
+    .nav-strapline { display: none; }
+    .mobile-toggle { display: block; }
+    .nav-right { gap: 0.5rem; }
+    .nav-cta { font-size: 0.6rem; padding: 0.35rem 0.7rem; }
+
+    .hero { min-height: 40vh; padding: 3rem 1.5rem 2rem; }
+
+    .quick-stats { flex-direction: column; align-items: center; }
+
+    .category-bar { padding: 0.75rem 1rem; }
+
+    .main-content { padding: 1rem; }
+
+    .sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .q-options { grid-template-columns: 1fr; }
+    .result-stats { grid-template-columns: 1fr; }
+    .pricing-cards { grid-template-columns: 1fr; }
+    .big-number-grid { grid-template-columns: 1fr; }
+
+    .footer-grid { grid-template-columns: 1fr; }
+    .donut-container { flex-direction: column; align-items: center; }
+}
+
+/* Mobile guilt slip floating bar */
+@media (max-width: 1024px) {
+    .mobile-guilt-bar {
+        display: flex;
+        position: fixed;
+        bottom: 0; left: 0; right: 0;
+        z-index: 999;
+        background: rgba(10, 22, 40, 0.97);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(200, 168, 78, 0.2);
+        padding: 0.6rem 1rem;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .mobile-guilt-bar .mgb-score {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem;
+        color: var(--blood-light);
+        font-weight: 700;
+    }
+    .mobile-guilt-bar .mgb-label {
+        font-size: 0.6rem;
+        color: var(--grey);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+    .mobile-guilt-bar .mgb-cta {
+        background: var(--gold);
+        color: var(--navy);
+        border: none;
+        padding: 0.5rem 1rem;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        cursor: pointer;
+    }
+}
+@media (min-width: 1025px) {
+    .mobile-guilt-bar { display: none; }
+}
+
+/* Scroll reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<!-- ===== LIVE TICKER BAR ===== -->
+<div class="ticker-bar">
+    <div class="ticker-live"><span class="ticker-dot"></span> LIVE</div>
+    <div class="ticker-track">
+        <div class="ticker-content">
+            <span class="ticker-item"><span>&#9650; 3.2%</span> GUILT INDEX UP since last Tuesday</span>
+            <span class="ticker-item">4,217 dads currently avoiding eye contact nationwide</span>
+            <span class="ticker-item"><span>&#9889;</span> 12 blokes just Googled "am I a bad dad" in your postcode</span>
+            <span class="ticker-item"><span>&#128202;</span> National avg guilt score now 64.2 — worst since records began</span>
+            <span class="ticker-item"><span>&#127876;</span> Christmas is <strong class="xmas-days">0</strong> days away — have you started panicking yet?</span>
+            <span class="ticker-item"><span>&#9660; 12%</span> Dad attendance at school plays — new all-time low</span>
+            <span class="ticker-item"><span>&#9888;&#65039;</span> CMS payment deadline approaching — yours, specifically</span>
+            <span class="ticker-item"><span>&#128200;</span> "I'll call tomorrow" usage up 340% this quarter</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="ticker-item"><span>&#9650; 3.2%</span> GUILT INDEX UP since last Tuesday</span>
+            <span class="ticker-item">4,217 dads currently avoiding eye contact nationwide</span>
+            <span class="ticker-item"><span>&#9889;</span> 12 blokes just Googled "am I a bad dad" in your postcode</span>
+            <span class="ticker-item"><span>&#128202;</span> National avg guilt score now 64.2 — worst since records began</span>
+            <span class="ticker-item"><span>&#127876;</span> Christmas is <strong class="xmas-days">0</strong> days away — have you started panicking yet?</span>
+            <span class="ticker-item"><span>&#9660; 12%</span> Dad attendance at school plays — new all-time low</span>
+            <span class="ticker-item"><span>&#9888;&#65039;</span> CMS payment deadline approaching — yours, specifically</span>
+            <span class="ticker-item"><span>&#128200;</span> "I'll call tomorrow" usage up 340% this quarter</span>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MAIN NAV ===== -->
+<nav class="main-nav">
+    <div class="nav-left">
+        <span class="nav-logo">BEAT YOURSELF UP&#8482;</span>
+        <span class="nav-strapline">The UK's #1 Guilt Platform</span>
+    </div>
+    <button class="mobile-toggle" aria-label="Toggle navigation menu">&#9776;</button>
+    <ul class="nav-tabs">
+        <li><a href="#feed-section" class="active">Trending</a></li>
+        <li><a href="#feed-section">The Feed</a></li>
+        <li><a href="#feed-section">Quizzes</a></li>
+        <li><a href="#feed-section">The Numbers</a></li>
+        <li><a href="#ai-full-section">Community</a></li>
+        <li><a href="#pro-section">Go Pro</a></li>
+    </ul>
+    <div class="nav-right">
+        <button class="nav-bell" aria-label="47 new guilt notifications">&#128276;<span class="nav-bell-count">47</span></button>
+        <button class="nav-cta" onclick="openQuiz()">Take The Test</button>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-badge">Featured Assessment</span>
+        <h1>All You Have To Do<br>Is <em>Three.</em></h1>
+        <p class="hero-sub">
+            The first platform built entirely around the guilt you already carry.
+            Three steps. No razor. No excuses. Just you, your failings, and a spreadsheet.
+        </p>
+        <button class="hero-cta-btn" onclick="openQuiz()">Start Your Assessment</button>
+        <p class="hero-disclaimer">* No refunds. You've already cost enough.</p>
+    </div>
+</section>
+
+<!-- ===== QUICK STATS BAR ===== -->
+<div class="quick-stats">
+    <div class="quick-stat"><strong>73%</strong> of users scored over 60</div>
+    <div class="quick-stat"><strong>12,847</strong> assessments taken this month</div>
+    <div class="quick-stat"><strong>64.2</strong> national average guilt score</div>
+    <div class="quick-stat"><strong>&pound;4.2M</strong> in emotional debt calculated</div>
+</div>
+
+<!-- ===== CATEGORY FILTER BAR ===== -->
+<div class="category-bar" id="feed-section">
+    <ul class="category-pills">
+        <li class="cat-pill active" data-category="trending">&#128293; Trending</li>
+        <li class="cat-pill" data-category="absent-dads">&#128682; Absent Dads</li>
+        <li class="cat-pill" data-category="maintenance">&#128183; Child Maintenance</li>
+        <li class="cat-pill" data-category="missed-moments">&#128197; Missed Moments</li>
+        <li class="cat-pill" data-category="the-law">&#9878;&#65039; The Law</li>
+        <li class="cat-pill" data-category="mental-health">&#129504; Mental Health</li>
+        <li class="cat-pill" data-category="christmas">&#127876; Christmas Guilt</li>
+        <li class="cat-pill" data-category="birthdays">&#127874; Birthday Specials</li>
+        <li class="cat-pill" data-category="confessions">&#128172; Confessions</li>
+    </ul>
+</div>
+
+<!-- ===== MAIN CONTENT (2-col) ===== -->
+<div class="main-content">
+
+    <!-- ===== LEFT: THE FEED ===== -->
+    <div class="feed">
+
+        <!-- CARD 1: Article -->
+        <article class="feed-card" data-category="absent-dads">
+            <div class="card-banner bg-guilt">&#128100;</div>
+            <div class="card-header">
+                <span class="card-tag">Absent Dads</span>
+                <span class="card-time">3 hours ago</span>
+            </div>
+            <div class="card-body">
+                <h3>Man Who "Sends Money Instead" Discovers Children Cannot Deposit Emotional Security At NatWest</h3>
+                <p class="card-excerpt">A Wolverhampton father of two has reportedly learned that the &pound;50 he transfers on birthdays does not, in fact, compound into a meaningful relationship. More inside.</p>
+            </div>
+            <div class="card-meta">
+                <span>&#128214; 3 min read</span>
+                <span>&#128293; 3.2K Guilt Points</span>
+                <span>&#8599; 847 Shares of Shame</span>
+            </div>
+        </article>
+
+        <!-- CARD 2: Odds Card (Bet365 style) -->
+        <article class="feed-card odds-card" data-category="absent-dads">
+            <div class="odds-title">
+                <div>
+                    <span class="card-tag live"><span class="card-live-dot"></span> LIVE</span>
+                </div>
+                <h3>Will He Call This Weekend?</h3>
+            </div>
+            <div class="odds-market">
+                <div class="odds-btn">
+                    <span class="odds-label">Yes</span>
+                    <span class="odds-value">5/1</span>
+                </div>
+                <div class="odds-btn">
+                    <span class="odds-label">No</span>
+                    <span class="odds-value">1/4</span>
+                </div>
+                <div class="odds-btn">
+                    <span class="odds-label">"I'll Try"</span>
+                    <span class="odds-value">EVS</span>
+                </div>
+            </div>
+            <div class="card-meta">
+                <span>&#128202; Based on 12,400 historic outcomes</span>
+                <span style="color:var(--green-live);">&#9679; 2,341 watching</span>
+            </div>
+        </article>
+
+        <!-- CARD 3: Data Viz — Bar Chart -->
+        <article class="feed-card" data-category="maintenance">
+            <div class="card-header">
+                <span class="card-tag">The Numbers</span>
+                <span class="card-time">Today</span>
+            </div>
+            <div class="dataviz-card">
+                <h3>Average Guilt Score By Region</h3>
+                <p class="dataviz-sub">Source: Beat Yourself Up&#8482; National Guilt Survey 2026</p>
+                <div class="bar-chart">
+                    <div class="bar-row"><span class="bar-label">London</span><div class="bar-track"><div class="bar-fill" style="--target:78%"><span class="bar-val">78</span></div></div></div>
+                    <div class="bar-row"><span class="bar-label">Manchester</span><div class="bar-track"><div class="bar-fill" style="--target:71%"><span class="bar-val">71</span></div></div></div>
+                    <div class="bar-row"><span class="bar-label">Birmingham</span><div class="bar-track"><div class="bar-fill blood-fill" style="--target:84%"><span class="bar-val">84</span></div></div></div>
+                    <div class="bar-row"><span class="bar-label">Leeds</span><div class="bar-track"><div class="bar-fill" style="--target:62%"><span class="bar-val">62</span></div></div></div>
+                    <div class="bar-row"><span class="bar-label">Glasgow</span><div class="bar-track"><div class="bar-fill blood-fill" style="--target:89%"><span class="bar-val">89</span></div></div></div>
+                    <div class="bar-row"><span class="bar-label">Bristol</span><div class="bar-track"><div class="bar-fill" style="--target:55%"><span class="bar-val">55</span></div></div></div>
+                </div>
+            </div>
+        </article>
+
+        <!-- CARD 4: AD SLOT -->
+        <article class="feed-card ad-card">
+            <div class="card-header">
+                <span class="card-tag promoted">Event</span>
+                <span class="card-time">Promoted</span>
+            </div>
+            <div class="ad-body">
+                <h3>GUILT TRIP LIVE — Manchester</h3>
+                <p class="ad-detail">The UK's first live comedy & guilt experience. June 2026. Featuring comedians who get it.</p>
+                <p class="ad-price">From &pound;12.99</p>
+                <button class="ad-cta" onclick="showProModal()">Get Tickets</button>
+            </div>
+        </article>
+
+        <!-- CARD 5: Poll -->
+        <article class="feed-card" data-category="absent-dads">
+            <div class="card-header">
+                <span class="card-tag">Quick Poll</span>
+                <span class="card-time">Live</span>
+                <span class="card-live-dot"></span>
+            </div>
+            <p class="poll-question">What's your go-to excuse for not calling?</p>
+            <div class="poll-options">
+                <div class="poll-option" style="--fill:42%"><div class="poll-fill"></div><span>"I've been busy at work"</span><span class="poll-pct">42%</span></div>
+                <div class="poll-option" style="--fill:28%"><div class="poll-fill"></div><span>"Their mum won't let me"</span><span class="poll-pct">28%</span></div>
+                <div class="poll-option" style="--fill:19%"><div class="poll-fill"></div><span>"I'll do it tomorrow"</span><span class="poll-pct">19%</span></div>
+                <div class="poll-option" style="--fill:11%"><div class="poll-fill"></div><span>"I don't know what to say"</span><span class="poll-pct">11%</span></div>
+            </div>
+            <div class="card-meta">
+                <span>4,891 votes</span>
+                <span>&#8599; 1.2K shares</span>
+            </div>
+        </article>
+
+        <!-- CARD 6: Article -->
+        <article class="feed-card" data-category="maintenance">
+            <div class="card-banner bg-money">&#128183;</div>
+            <div class="card-header">
+                <span class="card-tag">Child Maintenance</span>
+                <span class="card-time">Yesterday</span>
+            </div>
+            <div class="card-body">
+                <h3>CMS Announces New Calculation Method — Your "Creative Accounting" No Longer Works, Steve</h3>
+                <p class="card-excerpt">The Child Maintenance Service has updated its gross income methodology. Self-employed fathers who've been running personal expenses through the business are reportedly "sweating."</p>
+            </div>
+            <div class="card-meta">
+                <span>&#128214; 5 min read</span>
+                <span>&#128293; 5.1K Guilt Points</span>
+                <span>&#8599; 2.3K Shares</span>
+            </div>
+        </article>
+
+        <!-- CARD 7: Confession -->
+        <article class="feed-card" data-category="confessions">
+            <div class="confession-header">
+                <div class="confession-avatar">AD</div>
+                <div>
+                    <div class="confession-user">@AbsentDave47</div>
+                    <div class="confession-time">3 hours ago &middot; Birmingham</div>
+                </div>
+            </div>
+            <div class="confession-body">
+                "I told myself I'd call every Sunday. That was 14 Sundays ago. My daughter's started answering with 'Oh, it's you' instead of 'Hi Dad.' I deserve that."
+            </div>
+            <div class="confession-reactions">
+                <button class="reaction-btn">&#128532; Guilty <span class="r-count">847</span></button>
+                <button class="reaction-btn">&#129309; Same <span class="r-count">1.2K</span></button>
+                <button class="reaction-btn">&#128222; Phone Your Kids <span class="r-count">634</span></button>
+            </div>
+        </article>
+
+        <!-- CARD 8: Odds Card #2 -->
+        <article class="feed-card odds-card" data-category="birthdays">
+            <div class="odds-title">
+                <div><span class="card-tag live"><span class="card-live-dot"></span> LIVE</span></div>
+                <h3>Next Birthday Present Prediction Market</h3>
+            </div>
+            <div class="odds-market">
+                <div class="odds-btn"><span class="odds-label">Too Much</span><span class="odds-value">3/1</span></div>
+                <div class="odds-btn"><span class="odds-label">Too Little</span><span class="odds-value">2/7</span></div>
+                <div class="odds-btn"><span class="odds-label">Nothing</span><span class="odds-value">4/6</span></div>
+            </div>
+            <div class="card-meta"><span>&#128202; "Too Little" favourite since 2019</span></div>
+        </article>
+
+        <!-- CARD 9: AD SLOT #2 -->
+        <article class="feed-card ad-card">
+            <div class="card-header">
+                <span class="card-tag promoted">Community</span>
+                <span class="card-time">Promoted</span>
+            </div>
+            <div class="ad-body">
+                <h3>THE BYU DAD'S CLUB</h3>
+                <p class="ad-detail">Join 4,000 dads who are trying. Monthly meetups. No judgement. Well, some judgement. It's in the name.</p>
+                <button class="ad-cta" onclick="showProModal()">Join Now — Free</button>
+            </div>
+        </article>
+
+        <!-- CARD 10: Big Numbers Data Viz -->
+        <article class="feed-card" data-category="missed-moments">
+            <div class="card-header">
+                <span class="card-tag">The Numbers</span>
+                <span class="card-time">Updated hourly</span>
+            </div>
+            <div class="dataviz-card">
+                <h3>The National Guilt Dashboard</h3>
+                <p class="dataviz-sub">Real-time* figures. *Not real-time. Not real. But accurate enough to sting.</p>
+                <div class="big-number-grid">
+                    <div class="big-number"><div class="num count-up" data-target="2847" data-prefix="">0</div><div class="num-label">Birthdays missed today</div></div>
+                    <div class="big-number"><div class="num blood-num count-up" data-target="14200" data-prefix="&pound;">&pound;0</div><div class="num-label">Avg emotional debt</div></div>
+                    <div class="big-number"><div class="num count-up" data-target="67" data-suffix="%">0%</div><div class="num-label">Said "I'll call tomorrow"</div></div>
+                </div>
+            </div>
+        </article>
+
+        <!-- CARD 11: Article -->
+        <article class="feed-card" data-category="christmas">
+            <div class="card-banner bg-xmas">&#127876;</div>
+            <div class="card-header">
+                <span class="card-tag">Christmas Guilt</span>
+                <span class="card-time">Seasonal</span>
+            </div>
+            <div class="card-body">
+                <h3>ONS Confirms: Your Kids Remember Every Single Christmas You Missed</h3>
+                <p class="card-excerpt">New research from the Office for National Statistics reveals that children retain detailed memories of absent-parent Christmases at a rate 3x higher than regular memories. The data is in. You're in it.</p>
+            </div>
+            <div class="card-meta">
+                <span>&#128214; 4 min read</span>
+                <span>&#128293; 8.7K Guilt Points</span>
+                <span>&#8599; 4.1K Shares</span>
+            </div>
+        </article>
+
+        <!-- CARD 12: Donut Chart -->
+        <article class="feed-card" data-category="absent-dads">
+            <div class="card-header">
+                <span class="card-tag">The Numbers</span>
+                <span class="card-time">Analysis</span>
+            </div>
+            <div class="dataviz-card">
+                <h3>Excuses Used: The Breakdown</h3>
+                <p class="dataviz-sub">What 10,000 dads told us when asked why they don't visit more.</p>
+                <div class="donut-container">
+                    <div class="donut" data-seg1="42%" data-seg2="70%"></div>
+                    <div class="donut-legend">
+                        <div class="legend-item"><span class="legend-dot" style="background:var(--gold)"></span> "Work commitments" — 42%</div>
+                        <div class="legend-item"><span class="legend-dot" style="background:var(--blood-light)"></span> "It's complicated" — 28%</div>
+                        <div class="legend-item"><span class="legend-dot" style="background:var(--grey)"></span> Other excuses — 30%</div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- CARD 13: Confession #2 -->
+        <article class="feed-card" data-category="confessions">
+            <div class="confession-header">
+                <div class="confession-avatar">GS</div>
+                <div>
+                    <div class="confession-user">@GuiltySteve</div>
+                    <div class="confession-time">6 hours ago &middot; Manchester</div>
+                </div>
+            </div>
+            <div class="confession-body">
+                "My kid drew a family picture at school. I wasn't in it. The teacher sent it home to her mum. Her mum sent it to me. I've had it on my fridge for three months. I haven't visited once since."
+            </div>
+            <div class="confession-reactions">
+                <button class="reaction-btn">&#128532; Guilty <span class="r-count">2.1K</span></button>
+                <button class="reaction-btn">&#129309; Same <span class="r-count">1.8K</span></button>
+                <button class="reaction-btn">&#128222; Phone Your Kids <span class="r-count">956</span></button>
+            </div>
+        </article>
+
+        <!-- CARD 14: AD SLOT #3 -->
+        <article class="feed-card ad-card">
+            <div class="card-header">
+                <span class="card-tag promoted">Seasonal</span>
+                <span class="card-time">Promoted</span>
+            </div>
+            <div class="ad-body">
+                <h3>FATHER'S DAY SURVIVAL KIT</h3>
+                <p class="ad-detail">Includes: conversation starters, age-appropriate gift guide, and a template text for "I know it's been a while." Available June 2026.</p>
+                <button class="ad-cta" onclick="showProModal()">Pre-Order — &pound;4.99</button>
+            </div>
+        </article>
+
+        <!-- CARD 15: Article -->
+        <article class="feed-card" data-category="the-law">
+            <div class="card-banner bg-law">&#9878;&#65039;</div>
+            <div class="card-header">
+                <span class="card-tag">The Law</span>
+                <span class="card-time">This week</span>
+            </div>
+            <div class="card-body">
+                <h3>Family Court Waiting Times Hit 46 Weeks — Exactly Long Enough For Another Missed Birthday</h3>
+                <p class="card-excerpt">HMCTS data shows the average child arrangement case now takes 46 weeks from application to hearing. Mathematically, that guarantees at least one more birthday passes. The system's working as designed, apparently.</p>
+            </div>
+            <div class="card-meta">
+                <span>&#128214; 6 min read</span>
+                <span>&#128293; 6.4K Guilt Points</span>
+                <span>&#8599; 3.8K Shares</span>
+            </div>
+        </article>
+
+        <!-- CARD 16: Poll #2 -->
+        <article class="feed-card" data-category="mental-health">
+            <div class="card-header">
+                <span class="card-tag">Quick Poll</span>
+                <span class="card-time">Live</span>
+                <span class="card-live-dot"></span>
+            </div>
+            <p class="poll-question">When did you last tell someone how you actually feel?</p>
+            <div class="poll-options">
+                <div class="poll-option" style="--fill:8%"><div class="poll-fill"></div><span>This week</span><span class="poll-pct">8%</span></div>
+                <div class="poll-option" style="--fill:15%"><div class="poll-fill"></div><span>This month</span><span class="poll-pct">15%</span></div>
+                <div class="poll-option" style="--fill:31%"><div class="poll-fill"></div><span>Can't remember</span><span class="poll-pct">31%</span></div>
+                <div class="poll-option" style="--fill:46%"><div class="poll-fill"></div><span>I don't do that</span><span class="poll-pct">46%</span></div>
+            </div>
+            <div class="card-meta">
+                <span>7,234 votes</span>
+                <span style="color:var(--blood-light);">46% chose "I don't do that" — and that's the real problem</span>
+            </div>
+        </article>
+
+        <!-- CARD 17: Bar chart #2 -->
+        <article class="feed-card" data-category="birthdays">
+            <div class="card-header">
+                <span class="card-tag">The Numbers</span>
+                <span class="card-time">Research</span>
+            </div>
+            <div class="dataviz-card">
+                <h3>What They Actually Wanted vs What You Got Them</h3>
+                <p class="dataviz-sub">Analysis of 5,000 birthday disappointments, indexed by category.</p>
+                <div class="bar-chart">
+                    <div class="bar-row"><span class="bar-label">Your Time</span><div class="bar-track"><div class="bar-fill blood-fill" style="--target:94%"><span class="bar-val">94%</span></div></div></div>
+                    <div class="bar-row"><span class="bar-label">A Phone Call</span><div class="bar-track"><div class="bar-fill blood-fill" style="--target:87%"><span class="bar-val">87%</span></div></div></div>
+                    <div class="bar-row"><span class="bar-label">To Be Asked</span><div class="bar-track"><div class="bar-fill" style="--target:72%"><span class="bar-val">72%</span></div></div></div>
+                    <div class="bar-row"><span class="bar-label">PlayStation</span><div class="bar-track"><div class="bar-fill" style="--target:34%"><span class="bar-val">34%</span></div></div></div>
+                    <div class="bar-row"><span class="bar-label">Money</span><div class="bar-track"><div class="bar-fill" style="--target:18%"><span class="bar-val">18%</span></div></div></div>
+                </div>
+            </div>
+        </article>
+
+    </div>
+
+    <!-- ===== RIGHT: SIDEBAR ===== -->
+    <aside class="sidebar">
+
+        <!-- Guilt Slip Widget -->
+        <div class="sidebar-widget">
+            <div class="widget-header">
+                <span class="widget-title">Your Guilt Slip</span>
+                <span style="font-size:0.65rem; color:var(--grey);">LIVE</span>
+            </div>
+            <div class="widget-body">
+                <div id="guiltSlipEmpty" class="guilt-slip-empty">
+                    <p>Your guilt slip is empty.<br>Take the assessment to fill it.</p>
+                    <button class="guilt-slip-cta" onclick="openQuiz()">Take The Test</button>
+                </div>
+                <div id="guiltSlipScore" class="guilt-slip-score">
+                    <p class="slip-index">0</p>
+                    <p class="slip-label">Guilt Index&#8482;</p>
+                    <div class="slip-details">
+                        <div class="slip-detail"><div class="slip-val" id="slipDebt">—</div><div class="slip-lbl">Emotional Debt</div></div>
+                        <div class="slip-detail"><div class="slip-val" id="slipMoments">—</div><div class="slip-lbl">Moments Missed</div></div>
+                        <div class="slip-detail"><div class="slip-val" id="slipPresents">—</div><div class="slip-lbl">Presents Owed</div></div>
+                        <div class="slip-detail"><div class="slip-val" id="slipCost">—</div><div class="slip-lbl">State Cost</div></div>
+                    </div>
+                    <button class="slip-view-report" onclick="openQuiz()">View Full Report</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Guilt Feed -->
+        <div class="sidebar-widget">
+            <div class="widget-header">
+                <span class="widget-title">Live Feed</span>
+                <span class="card-live-dot"></span>
+            </div>
+            <div class="widget-body">
+                <div id="liveFeedList" class="live-feed-list">
+                    <div class="live-feed-item"><span class="feed-score">74</span> Dave from Leeds just scored</div>
+                    <div class="live-feed-item"><span class="feed-score">91</span> Anonymous (Bristol) just scored</div>
+                    <div class="live-feed-item"><span class="feed-score">58</span> Mark from Glasgow just scored</div>
+                    <div class="live-feed-item"><span class="feed-score">82</span> Steve from London just scored</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trending Topics -->
+        <div class="sidebar-widget">
+            <div class="widget-header">
+                <span class="widget-title">Trending Now</span>
+            </div>
+            <div class="widget-body">
+                <div class="trending-list">
+                    <div class="trending-item"><span class="trending-num">1</span><span class="trending-text">Christmas is <span class="xmas-days">0</span> days away — start panicking</span></div>
+                    <div class="trending-item"><span class="trending-num">2</span><span class="trending-text">CMS rates just changed — check your liability</span></div>
+                    <div class="trending-item"><span class="trending-num">3</span><span class="trending-text">"I'll call tomorrow" — the data behind the UK's most used phrase</span></div>
+                    <div class="trending-item"><span class="trending-num">4</span><span class="trending-text">Glasgow overtakes Birmingham in Guilt Index rankings</span></div>
+                    <div class="trending-item"><span class="trending-num">5</span><span class="trending-text">Half-term is coming. Have you made plans? Course you haven't.</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Bot Mini -->
+        <div class="sidebar-widget">
+            <div class="widget-header">
+                <span class="widget-title">Guilt Bot&#8482;</span>
+                <span class="card-live-dot"></span>
+            </div>
+            <div class="widget-body">
+                <p class="bot-mini-msg">"I've reviewed the national averages. You're below most of them."</p>
+                <button class="bot-mini-open" onclick="openFullBot()">Open Chat Session</button>
+            </div>
+        </div>
+
+        <!-- Sidebar Ad -->
+        <div class="sidebar-widget sidebar-ad">
+            <h4>Beat Yourself Up&#8482; Merch</h4>
+            <p>"World's Most Adequate Father" mug — &pound;8.99</p>
+            <button class="ad-cta" onclick="showProModal()">Shop Now</button>
+        </div>
+
+        <!-- Pro Upsell Widget -->
+        <div class="sidebar-widget pro-widget">
+            <div class="widget-header">
+                <span class="widget-title">Go Pro</span>
+                <span style="font-size:0.65rem; color:var(--red-pulse); font-weight:800;">LIMITED</span>
+            </div>
+            <div class="widget-body">
+                <p class="pro-urgency">Only <span id="proSpots">23</span> spots left this month</p>
+                <p class="pro-widget-price">&pound;9.99<span>/mo</span></p>
+                <ul class="pro-widget-features">
+                    <li>Full emotional debt audit</li>
+                    <li>Unlimited AI Guilt Bot</li>
+                    <li>Present calculator (all years)</li>
+                    <li>"What They Think of You" report</li>
+                </ul>
+                <button class="pro-widget-cta" onclick="showProModal()">Subscribe Now</button>
+                <p class="pro-widget-social">74% of users upgrade after seeing their score</p>
+            </div>
+        </div>
+
+        <!-- Sidebar Ad #2 -->
+        <div class="sidebar-widget sidebar-ad">
+            <h4>Guilt Trip Live — Manchester</h4>
+            <p>Comedy + guilt. June 2026. Tickets from &pound;12.99.</p>
+            <button class="ad-cta" onclick="showProModal()">Get Tickets</button>
+        </div>
+
+    </aside>
+</div>
+
+<!-- ===== AI GUILT BOT FULL SECTION ===== -->
+<section class="ai-section" id="ai-full-section">
+    <div class="ai-section-inner">
+        <div style="display:flex; align-items:center; justify-content:center; gap:0.75rem; margin-bottom:0.5rem;">
+            <p class="section-pre" style="margin:0;">Live Session</p>
+            <span class="card-live-dot"></span>
+        </div>
+        <h2>The <span class="accent">AI Guilt Bot</span></h2>
+        <p class="section-sub">Trained on thousands of custody cases, child psychology studies, and your mum's disappointment. Ask it anything.</p>
+
+        <div class="ai-chat" id="aiChatFull">
+            <div class="ai-msg ai-msg-bot">
+                <p class="ai-msg-label">Guilt Bot&#8482;</p>
+                <p>Hello. I've reviewed the national averages. You're below most of them. Would you like to know which ones, or shall we just sit with that for a moment?</p>
+            </div>
+            <div class="ai-lock-overlay" id="aiLockFull">
+                <h4>Pro Feature</h4>
+                <p>The AI Guilt Bot needs a Pro subscription to really lay into you properly. Free users get 3 messages of mild disappointment.</p>
+                <button class="pricing-btn" onclick="document.getElementById('pro-section').scrollIntoView({behavior:'smooth'})">Upgrade to Pro</button>
+            </div>
+        </div>
+        <div class="ai-input-row">
+            <input type="text" class="ai-input" id="aiInputFull" placeholder="Ask me something you already know the answer to...">
+            <button class="ai-send" id="aiSendFull">Send</button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PRO SECTION ===== -->
+<section class="pro-section" id="pro-section">
+    <div class="pro-inner">
+        <p class="section-pre">The VIP Lounge</p>
+        <h2>Do Something <span class="accent">About It.</span></h2>
+        <p class="section-sub">You've seen the numbers. You've met the bot. Now pay us to tell you what you already know.</p>
+
+        <!-- Testimonial Marquee -->
+        <div class="testimonial-marquee">
+            <div class="testimonial-track">
+                <span class="testimonial-item">"Changed my life. Well, ruined it properly." — <strong>@GuiltySteve</strong></span>
+                <span class="testimonial-item">"I showed my ex the report. She said 'at least a website understands.'" — <strong>@AbsentDave47</strong></span>
+                <span class="testimonial-item">"The AI Bot told me things my therapist charges &pound;80/hr for." — <strong>@MarkFromLeeds</strong></span>
+                <span class="testimonial-item">"Five stars. Would beat myself up again." — <strong>@Anonymous</strong></span>
+                <span class="testimonial-item">"My kids still don't talk to me but at least I know exactly how much I owe them." — <strong>@ChrisB</strong></span>
+                <!-- Duplicate for loop -->
+                <span class="testimonial-item">"Changed my life. Well, ruined it properly." — <strong>@GuiltySteve</strong></span>
+                <span class="testimonial-item">"I showed my ex the report. She said 'at least a website understands.'" — <strong>@AbsentDave47</strong></span>
+                <span class="testimonial-item">"The AI Bot told me things my therapist charges &pound;80/hr for." — <strong>@MarkFromLeeds</strong></span>
+                <span class="testimonial-item">"Five stars. Would beat myself up again." — <strong>@Anonymous</strong></span>
+                <span class="testimonial-item">"My kids still don't talk to me but at least I know exactly how much I owe them." — <strong>@ChrisB</strong></span>
+            </div>
+        </div>
+
+        <div class="pricing-cards">
+            <div class="pricing-card">
+                <h3>Free Guilt</h3>
+                <p class="pricing-price">&pound;0<span>/mo</span></p>
+                <ul class="pricing-features">
+                    <li>Basic guilt questionnaire</li>
+                    <li>Damage report summary</li>
+                    <li>3 AI Guilt Bot messages</li>
+                    <li>Shareable shame link</li>
+                    <li class="locked">Full emotional debt audit</li>
+                    <li class="locked">Present calculator (all years)</li>
+                    <li class="locked">AI coaching sessions</li>
+                </ul>
+                <button class="pricing-btn" onclick="openQuiz()">Start Free</button>
+            </div>
+            <div class="pricing-card featured">
+                <div class="pricing-badge">Most Deserved</div>
+                <h3>Pro Guilt&#8482;</h3>
+                <p class="pricing-price">&pound;9.99<span>/mo</span></p>
+                <ul class="pricing-features">
+                    <li>Everything in Free</li>
+                    <li>Full emotional debt breakdown</li>
+                    <li>Present calculator (every year since separation)</li>
+                    <li>Unlimited AI Guilt Bot</li>
+                    <li>"What They Actually Think of You" report</li>
+                    <li>CMS payment tracker integration</li>
+                    <li>Monthly "Are You Better Yet?" check-in</li>
+                    <li>Printable apology templates</li>
+                </ul>
+                <button class="pricing-btn" onclick="showProModal()">Subscribe Now</button>
+            </div>
+        </div>
+
+        <p class="pro-countdown">
+            Limited offer expires in <span class="countdown-val">12 days, 7 hours</span> — but honestly, you've been putting things off long enough.
+        </p>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="footer-logo">BEAT YOURSELF UP&#8482;</div>
+            <p class="footer-tag">"Because someone had to say it."</p>
+            <p class="footer-desc">The UK's premier self-flagellation platform for dads. Founded 2026 on the principle that data-driven guilt is the most effective kind.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Categories</h4>
+            <ul>
+                <li><a href="#">Absent Dads</a></li>
+                <li><a href="#">Child Maintenance</a></li>
+                <li><a href="#">Missed Moments</a></li>
+                <li><a href="#">The Numbers</a></li>
+                <li><a href="#">Confessions</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Tools</h4>
+            <ul>
+                <li><a href="#" onclick="openQuiz();return false;">Guilt Assessment</a></li>
+                <li><a href="#ai-full-section">AI Guilt Bot</a></li>
+                <li><a href="#pro-section">Go Pro</a></li>
+                <li><a href="#">Present Calculator</a></li>
+                <li><a href="#">CMS Checker</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Legal & That</h4>
+            <ul>
+                <li><a href="#">About</a></li>
+                <li><a href="#">FAQs (You Already Know)</a></li>
+                <li><a href="#">Privacy (Ironic, Isn't It?)</a></li>
+                <li><a href="#">Terms of Your Existence</a></li>
+                <li><a href="#">Contact (Finally)</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-helplines">
+            <strong>This is satire. You are not.</strong> If you're genuinely struggling, these are real:<br>
+            <strong>Samaritans:</strong> 116 123 (free, 24/7) &nbsp;|&nbsp;
+            <strong>CALM:</strong> 0800 58 58 58 (for men, 5pm–midnight) &nbsp;|&nbsp;
+            <strong>Families Need Fathers:</strong> 0300 0300 363 &nbsp;|&nbsp;
+            <strong>Citizens Advice:</strong> 0800 144 8848 (child maintenance)
+        </div>
+        <p class="footer-legal">
+            &copy; 2026 Beat Yourself Up Ltd. Registered in England & Wales. Company No. 00000000.
+            This website is satire and does not constitute legal, financial, or therapeutic advice.
+            Not affiliated with any razor company, subscription box, betting platform, or functional relationship.
+            All "data" is fictional. All guilt is real.
+        </p>
+    </div>
+</footer>
+
+<!-- ===== QUESTIONNAIRE OVERLAY ===== -->
+<div class="quiz-overlay" id="quizOverlay" role="dialog" aria-modal="true" aria-label="Guilt Assessment">
+    <button class="quiz-close" onclick="closeQuiz()">&times;</button>
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <h2>The <span class="accent">Assessment</span></h2>
+            <p>Go on then. Let's see what we're working with.</p>
+        </div>
+
+        <div class="q-progress" id="qProgress">
+            <div class="q-progress-bar active"></div>
+            <div class="q-progress-bar"></div>
+            <div class="q-progress-bar"></div>
+            <div class="q-progress-bar"></div>
+            <div class="q-progress-bar"></div>
+            <div class="q-progress-bar"></div>
+            <div class="q-progress-bar"></div>
+            <div class="q-progress-bar"></div>
+        </div>
+
+        <form id="quizForm" autocomplete="off">
+            <div class="q-step active" data-step="0">
+                <label>How many children have you got?</label>
+                <p class="q-hint">The ones you know about, at least.</p>
+                <input type="number" class="q-input" id="qChildren" min="0" max="20" placeholder="e.g. 2">
+            </div>
+            <div class="q-step" data-step="1">
+                <label>How long since you last saw them?</label>
+                <p class="q-hint">Be honest. The calculator doesn't judge. (We do.)</p>
+                <div class="q-options" id="qLastSeen">
+                    <div class="q-option" data-value="1">Less than a week</div>
+                    <div class="q-option" data-value="4">A few weeks</div>
+                    <div class="q-option" data-value="12">A few months</div>
+                    <div class="q-option" data-value="26">About six months</div>
+                    <div class="q-option" data-value="52">About a year</div>
+                    <div class="q-option" data-value="156">Over a year</div>
+                </div>
+            </div>
+            <div class="q-step" data-step="2">
+                <label>How many birthdays have you missed?</label>
+                <p class="q-hint">Including the ones you "sent a card" for. Sure you did, mate.</p>
+                <input type="number" class="q-input" id="qBirthdays" min="0" max="100" placeholder="e.g. 3">
+            </div>
+            <div class="q-step" data-step="3">
+                <label>How many Christmases?</label>
+                <p class="q-hint">Each one counts. Each one's remembered.</p>
+                <input type="number" class="q-input" id="qChristmases" min="0" max="50" placeholder="e.g. 2">
+            </div>
+            <div class="q-step" data-step="4">
+                <label>What's your annual income?</label>
+                <p class="q-hint">Gross. Like your track record.</p>
+                <select class="q-input" id="qIncome">
+                    <option value="">Select your bracket</option>
+                    <option value="15000">Under &pound;20,000</option>
+                    <option value="25000">&pound;20,000 – &pound;30,000</option>
+                    <option value="35000">&pound;30,000 – &pound;40,000</option>
+                    <option value="50000">&pound;40,000 – &pound;60,000</option>
+                    <option value="75000">&pound;60,000 – &pound;90,000</option>
+                    <option value="100000">&pound;90,000+</option>
+                </select>
+            </div>
+            <div class="q-step" data-step="5">
+                <label>How much child maintenance do you actually pay?</label>
+                <p class="q-hint">Per month. "When I can" isn't a number.</p>
+                <input type="number" class="q-input" id="qMaintenance" min="0" max="10000" placeholder="&pound; per month">
+            </div>
+            <div class="q-step" data-step="6">
+                <label>What should you have got them last Christmas?</label>
+                <p class="q-hint">Not what you got them. What you SHOULD have got them.</p>
+                <div class="q-options" id="qPresent">
+                    <div class="q-option" data-value="50">Something small (&pound;30-50)</div>
+                    <div class="q-option" data-value="100">Something decent (&pound;50-150)</div>
+                    <div class="q-option" data-value="300">Something proper (&pound;150-500)</div>
+                    <div class="q-option" data-value="750">What they actually wanted</div>
+                </div>
+            </div>
+            <div class="q-step" data-step="7">
+                <label>How do you feel about all this?</label>
+                <p class="q-hint">Careful. This one's weighted.</p>
+                <div class="q-options" id="qFeeling">
+                    <div class="q-option" data-value="low">Honestly? Not great</div>
+                    <div class="q-option" data-value="mid">Could be worse I suppose</div>
+                    <div class="q-option" data-value="high">I'm doing my best</div>
+                    <div class="q-option" data-value="max">It's not my fault</div>
+                </div>
+            </div>
+        </form>
+
+        <div class="q-nav" id="qNav">
+            <button class="q-btn q-btn-back" id="qBack" type="button" style="visibility:hidden;">Back</button>
+            <button class="q-btn q-btn-next" id="qNext" type="button">Next</button>
+        </div>
+
+        <!-- Results -->
+        <div class="quiz-results" id="quizResults">
+            <h3>Your <span class="blood">Damage Report</span></h3>
+            <p class="results-sub">Compiled by the Guilt Engine&#8482;. No appeals.</p>
+            <div class="guilt-score-box">
+                <p class="guilt-score-label">Your Guilt Index&#8482;</p>
+                <p class="guilt-score-num" id="guiltScoreNum">0</p>
+                <p class="guilt-score-max">out of 100</p>
+            </div>
+            <div class="result-stats">
+                <div class="result-stat"><p class="rval" id="rDebt">&pound;0</p><p class="rlabel">Emotional Debt</p></div>
+                <div class="result-stat"><p class="rval" id="rMissed">0</p><p class="rlabel">Moments Missed</p></div>
+                <div class="result-stat"><p class="rval" id="rPresents">&pound;0</p><p class="rlabel">Presents Owed</p></div>
+                <div class="result-stat"><p class="rval" id="rStateCost">&pound;0</p><p class="rlabel">Cost to the State</p></div>
+            </div>
+            <div class="result-breakdown">
+                <h4>The Uncomfortable Breakdown</h4>
+                <div id="resultBreakdown"></div>
+            </div>
+            <div class="result-verdict" id="resultVerdict"></div>
+            <button class="result-pro-cta" onclick="closeQuiz(); document.getElementById('pro-section').scrollIntoView({behavior:'smooth'});">
+                Unlock Pro to Fix This &rarr;
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PRO MODAL ===== -->
+<div class="pro-modal" id="proModal">
+    <div class="pro-modal-inner">
+        <button class="pro-modal-close" onclick="closeProModal()">&times;</button>
+        <h3>Mate.</h3>
+        <p class="modal-text">You were actually going to pay &pound;9.99 a month to feel worse about yourself?</p>
+        <p class="modal-text-white">Look — this is a satire site. But if you're here because something's genuinely weighing on you, these are real:</p>
+        <div class="helplines">
+            <p><strong>Samaritans:</strong> <span class="hl-num">116 123</span> <span class="hl-note">(free, 24/7)</span></p>
+            <p><strong>CALM:</strong> <span class="hl-num">0800 58 58 58</span> <span class="hl-note">(for men, 5pm–midnight)</span></p>
+            <p><strong>Families Need Fathers:</strong> <span class="hl-num">0300 0300 363</span></p>
+            <p><strong>Citizens Advice:</strong> <span class="hl-num">0800 144 8848</span> <span class="hl-note">(child maintenance)</span></p>
+        </div>
+        <p class="modal-footnote">No one's actually charging you. Go phone your kids instead.</p>
+    </div>
+</div>
+
+<!-- ===== MOBILE GUILT BAR ===== -->
+<div class="mobile-guilt-bar" id="mobileGuiltBar" style="display:none;">
+    <div>
+        <div class="mgb-score">—</div>
+        <div class="mgb-label">Guilt Index</div>
+    </div>
+    <button class="mgb-cta" onclick="openQuiz()">View Report</button>
+</div>
+
+<script>
+// ===== BEAT YOURSELF UP — APP.JS =====
+
+// ===== HELPERS =====
+function randomFrom(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function formatMoney(val) {
+    return '\u00A3' + val.toLocaleString();
+}
+
+function onScrollIntoView(selector, callback, threshold) {
+    if (threshold === undefined) threshold = 0.3;
+    var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                callback(entry.target);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: threshold });
+    document.querySelectorAll(selector).forEach(function(el) { observer.observe(el); });
+}
+
+// CMS rates by number of children (UK standard)
+var CMS_RATES = { 1: 0.12, 2: 0.16 };
+var CMS_DEFAULT_RATE = 0.19;
+var TAX_RATE = 0.32;
+var STATE_COST_PER_CHILD = 2500;
+var WEEKLY_ABSENCE_COST = 50;
+
+// ===== CATEGORY FILTER =====
+var feedCards = document.querySelectorAll('.feed-card');
+document.querySelectorAll('.cat-pill').forEach(function(pill) {
+    pill.addEventListener('click', function() {
+        document.querySelectorAll('.cat-pill').forEach(function(p) { p.classList.remove('active'); });
+        pill.classList.add('active');
+        var cat = pill.dataset.category;
+        feedCards.forEach(function(card) {
+            card.classList.toggle('hidden',
+                cat !== 'trending' && card.dataset.category !== cat && !card.classList.contains('ad-card')
+            );
+        });
+    });
+});
+
+// ===== POLL VOTING =====
+document.querySelectorAll('.poll-option').forEach(function(opt) {
+    opt.addEventListener('click', function() {
+        var poll = opt.closest('.poll-options');
+        if (poll.classList.contains('voted')) return;
+        poll.classList.add('voted');
+        poll.querySelectorAll('.poll-option').forEach(function(o) { o.classList.add('voted'); });
+        opt.classList.add('poll-chosen');
+    });
+});
+
+// ===== ODDS CARD SELECTION =====
+document.querySelectorAll('.odds-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        btn.closest('.odds-market').querySelectorAll('.odds-btn').forEach(function(b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+    });
+});
+
+// ===== CONFESSION REACTIONS =====
+document.querySelectorAll('.reaction-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        if (btn.classList.contains('reacted')) return;
+        btn.classList.add('reacted');
+        var countSpan = btn.querySelector('.r-count');
+        if (countSpan) countSpan.textContent = parseInt(countSpan.textContent) + 1;
+    });
+});
+
+// ===== SCROLL-TRIGGERED ANIMATIONS =====
+onScrollIntoView('.bar-chart', function(el) {
+    el.querySelectorAll('.bar-fill').forEach(function(bar) { bar.classList.add('animated'); });
+});
+
+onScrollIntoView('.big-number-grid', function(el) {
+    el.querySelectorAll('.count-up').forEach(function(counter) {
+        var target = parseInt(counter.dataset.target);
+        var prefix = counter.dataset.prefix || '';
+        var suffix = counter.dataset.suffix || '';
+        var current = 0;
+        var step = Math.max(1, Math.ceil(target / 50));
+        var interval = setInterval(function() {
+            current += step;
+            if (current >= target) { current = target; clearInterval(interval); }
+            counter.textContent = prefix + current.toLocaleString() + suffix;
+        }, 30);
+    });
+});
+
+onScrollIntoView('.donut', function(donut) {
+    donut.style.setProperty('--seg1', donut.dataset.seg1);
+    donut.style.setProperty('--seg2', donut.dataset.seg2);
+}, 0.5);
+
+onScrollIntoView('.reveal', function(el) { el.classList.add('visible'); }, 0.1);
+
+// ===== LIVE GUILT FEED (sidebar rotation) =====
+var liveFeedItems = [
+    { name: 'Dave from Leeds', score: 74 },
+    { name: 'Anonymous (Bristol)', score: 91 },
+    { name: 'Mark from Glasgow', score: 58 },
+    { name: 'Steve from London', score: 82 },
+    { name: 'Anonymous (Manchester)', score: 67 },
+    { name: 'Chris from Birmingham', score: 45 },
+    { name: 'Anonymous (Liverpool)', score: 88 },
+    { name: 'Kev from Newcastle', score: 71 },
+    { name: 'Anonymous (Cardiff)', score: 63 },
+    { name: 'Dan from Sheffield', score: 79 },
+    { name: 'Anonymous (Edinburgh)', score: 94 },
+    { name: 'Paul from Brighton', score: 55 },
+];
+
+var feedIndex = 0;
+var liveFeedEl = document.getElementById('liveFeedList');
+if (liveFeedEl) {
+    setInterval(function() {
+        var item = liveFeedItems[feedIndex % liveFeedItems.length];
+        var div = document.createElement('div');
+        div.className = 'live-feed-item';
+        div.innerHTML = '<span class="feed-score">' + item.score + '</span> ' + item.name + ' just scored';
+        liveFeedEl.insertBefore(div, liveFeedEl.firstChild);
+        if (liveFeedEl.children.length > 6) liveFeedEl.lastChild.remove();
+        feedIndex++;
+    }, 4000);
+}
+
+// ===== QUESTIONNAIRE =====
+var quizOverlay = document.getElementById('quizOverlay');
+var quizEls = {
+    form: document.getElementById('quizForm'),
+    nav: document.getElementById('qNav'),
+    progress: document.getElementById('qProgress'),
+    results: document.getElementById('quizResults'),
+    steps: quizOverlay ? quizOverlay.querySelectorAll('.q-step') : [],
+    bars: quizOverlay ? quizOverlay.querySelectorAll('.q-progress-bar') : [],
+    back: document.getElementById('qBack'),
+    next: document.getElementById('qNext'),
+};
+var totalSteps = 8;
+var currentStep = 0;
+var answers = {};
+
+function openQuiz() {
+    quizOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (quizEls.results) quizEls.results.style.display = 'none';
+    if (quizEls.form) quizEls.form.style.display = 'block';
+    if (quizEls.nav) quizEls.nav.style.display = 'flex';
+    if (quizEls.progress) quizEls.progress.style.display = 'flex';
+    currentStep = 0;
+    updateQuizUI();
+}
+
+function closeQuiz() {
+    quizOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+// Option click handlers (event delegation)
+if (quizOverlay) {
+    quizOverlay.addEventListener('click', function(e) {
+        var opt = e.target.closest('.q-option');
+        if (!opt) return;
+        var group = opt.closest('.q-options');
+        group.querySelectorAll('.q-option').forEach(function(o) { o.classList.remove('selected'); });
+        opt.classList.add('selected');
+    });
+}
+
+function updateQuizUI() {
+    quizEls.steps.forEach(function(s, i) { s.classList.toggle('active', i === currentStep); });
+    quizEls.bars.forEach(function(b, i) {
+        b.classList.toggle('active', i === currentStep);
+        b.classList.toggle('done', i < currentStep);
+    });
+    if (quizEls.back) quizEls.back.style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+    if (quizEls.next) quizEls.next.textContent = currentStep === totalSteps - 1 ? 'See The Damage' : 'Next';
+}
+
+function collectAnswer() {
+    var val = function(id) { return parseInt(document.getElementById(id).value) || 0; };
+    var sel = function(selector) { return document.querySelector(selector + ' .q-option.selected'); };
+
+    switch (currentStep) {
+        case 0: answers.children = val('qChildren'); break;
+        case 1: answers.lastSeenWeeks = parseInt((sel('#qLastSeen') || {}).dataset ? sel('#qLastSeen').dataset.value : 0) || 0; break;
+        case 2: answers.birthdays = val('qBirthdays'); break;
+        case 3: answers.christmases = val('qChristmases'); break;
+        case 4: answers.income = val('qIncome') || 25000; break;
+        case 5: answers.maintenance = val('qMaintenance'); break;
+        case 6: answers.presentValue = parseInt((sel('#qPresent') || {}).dataset ? sel('#qPresent').dataset.value : 50) || 50; break;
+        case 7: answers.feeling = (sel('#qFeeling') || {}).dataset ? sel('#qFeeling').dataset.value : 'mid'; break;
+    }
+}
+
+if (quizEls.next) {
+    quizEls.next.addEventListener('click', function() {
+        collectAnswer();
+        if (currentStep < totalSteps - 1) {
+            currentStep++;
+            updateQuizUI();
+        } else {
+            showQuizResults();
+        }
+    });
+}
+
+if (quizEls.back) {
+    quizEls.back.addEventListener('click', function() {
+        if (currentStep > 0) {
+            currentStep--;
+            updateQuizUI();
+        }
+    });
+}
+
+function showQuizResults() {
+    quizEls.form.style.display = 'none';
+    quizEls.nav.style.display = 'none';
+    quizEls.progress.style.display = 'none';
+    quizEls.results.style.display = 'block';
+
+    var kids = answers.children || 1;
+    var weeksAway = answers.lastSeenWeeks || 4;
+    var missedBdays = answers.birthdays || 0;
+    var missedXmas = answers.christmases || 0;
+    var income = answers.income || 25000;
+    var maintenance = answers.maintenance || 0;
+    var presentVal = answers.presentValue || 100;
+    var feeling = answers.feeling || 'mid';
+
+    // Calculate guilt score
+    var guilt = 20;
+    guilt += Math.min(weeksAway / 2, 20);
+    guilt += Math.min(missedBdays * 4, 20);
+    guilt += Math.min(missedXmas * 5, 20);
+    var cmsRate = CMS_RATES[kids] || CMS_DEFAULT_RATE;
+    var cmsShouldPay = Math.round(income * cmsRate / 12);
+    var maintenanceGap = Math.max(0, cmsShouldPay - maintenance);
+    guilt += Math.min(maintenanceGap / cmsShouldPay * 15, 15);
+    var feelingMod = { low: -5, mid: 0, high: 5, max: 12 };
+    guilt += feelingMod[feeling] || 0;
+    guilt = Math.max(8, Math.min(98, Math.round(guilt)));
+
+    var totalMoments = (missedBdays + missedXmas) * kids + Math.floor(weeksAway * 2);
+    var presentsOwed = (missedBdays + missedXmas) * kids * presentVal;
+    var emotionalDebt = Math.round(presentsOwed + (maintenanceGap * 12) + (weeksAway * WEEKLY_ABSENCE_COST * kids));
+    var taxContribution = Math.round(income * TAX_RATE);
+    var stateChildCost = kids * STATE_COST_PER_CHILD;
+    var stateCost = taxContribution + stateChildCost;
+
+    // Animate guilt score
+    var scoreEl = document.getElementById('guiltScoreNum');
+    var counter = 0;
+    var scoreAnim = setInterval(function() {
+        counter += Math.ceil(guilt / 40);
+        if (counter >= guilt) { counter = guilt; clearInterval(scoreAnim); }
+        scoreEl.textContent = counter;
+    }, 40);
+
+    document.getElementById('rDebt').textContent = formatMoney(emotionalDebt);
+    document.getElementById('rMissed').textContent = totalMoments.toLocaleString();
+    document.getElementById('rPresents').textContent = formatMoney(presentsOwed);
+    document.getElementById('rStateCost').textContent = formatMoney(stateCost);
+
+    // Breakdown
+    document.getElementById('resultBreakdown').innerHTML = [
+        ['Birthdays missed (total across kids)', '' + (missedBdays * kids)],
+        ['Christmases missed (total across kids)', '' + (missedXmas * kids)],
+        ['Weeks since last contact', '' + weeksAway],
+        ['CMS recommended payment', formatMoney(cmsShouldPay) + '/mo'],
+        ['What you actually pay', formatMoney(maintenance) + '/mo'],
+        ['Monthly shortfall', formatMoney(maintenanceGap) + '/mo'],
+        ['Presents you should have bought', '' + ((missedBdays + missedXmas) * kids)],
+        ['Estimated value of those presents', formatMoney(presentsOwed)],
+        ['Your tax contribution to the state', formatMoney(taxContribution) + '/yr'],
+        ['What the state spends on your kids\' services', formatMoney(stateChildCost) + '/yr'],
+    ].map(function(row) {
+        return '<div class="breakdown-item"><span>' + row[0] + '</span><span>' + row[1] + '</span></div>';
+    }).join('');
+
+    // Verdict
+    var verdicts = {
+        low: 'A guilt score of <strong>' + guilt + '/100</strong>. You know what\'s wrong and you feel it. That\'s actually the first step to sorting it out. The numbers don\'t lie, but they also don\'t know the full story. Only you do.',
+        mid: '<strong>' + guilt + '/100</strong> on the Guilt Index. Not the worst we\'ve seen \u2014 but that\'s a low bar, and you know it. The gap between "could be worse" and "could be better" is exactly where your kids are standing.',
+        high: '<strong>' + guilt + '/100</strong>. You say you\'re doing your best. The spreadsheet disagrees. "Doing your best" and "doing enough" aren\'t the same thing.',
+        max: '<strong>' + guilt + '/100</strong>. "It\'s not my fault." Mate. You clicked on a website called Beat Yourself Up and answered eight questions about your children you don\'t see. At some point, the fault finds you.',
+    };
+    document.getElementById('resultVerdict').innerHTML = verdicts[feeling] || verdicts.mid;
+
+    // Save to localStorage & update sidebar
+    var savedData = { guilt: guilt, emotionalDebt: emotionalDebt, totalMoments: totalMoments, presentsOwed: presentsOwed, stateCost: stateCost };
+    localStorage.setItem('byuScore', JSON.stringify(savedData));
+    updateGuiltSlip(savedData);
+}
+
+// ===== GUILT SLIP (sidebar + mobile bar) =====
+var slipEls = {
+    empty: document.getElementById('guiltSlipEmpty'),
+    score: document.getElementById('guiltSlipScore'),
+    mobile: document.getElementById('mobileGuiltBar'),
+};
+
+function updateGuiltSlip(data) {
+    if (slipEls.empty) slipEls.empty.style.display = 'none';
+    if (slipEls.score) {
+        slipEls.score.style.display = 'block';
+        slipEls.score.querySelector('.slip-index').textContent = data.guilt;
+        document.getElementById('slipDebt').textContent = formatMoney(data.emotionalDebt);
+        document.getElementById('slipMoments').textContent = data.totalMoments;
+        document.getElementById('slipPresents').textContent = formatMoney(data.presentsOwed);
+        document.getElementById('slipCost').textContent = formatMoney(data.stateCost);
+    }
+    if (slipEls.mobile) {
+        slipEls.mobile.querySelector('.mgb-score').textContent = data.guilt + '/100';
+        slipEls.mobile.style.display = 'flex';
+    }
+}
+
+// Load saved score on page load
+try {
+    var saved = localStorage.getItem('byuScore');
+    if (saved) updateGuiltSlip(JSON.parse(saved));
+} catch (e) { /* corrupt localStorage */ }
+
+// ===== AI GUILT BOT =====
+var aiMsgCount = 0;
+var MAX_FREE_AI_MSGS = 3;
+
+var aiResponses = [
+    "According to ONS data, the average non-resident father sees his children 4 times per month. Would you like me to calculate how far below average you are, or would you prefer to just feel it?",
+    "I've cross-referenced your postcode with median gift spending. Your children's friends' dads spent an average of \u00A3127 per birthday. You spent... let me check... oh. Oh dear.",
+    "Fun fact: children who maintain regular contact with both parents show 23% higher emotional resilience. I mention this not to help, but because you asked.",
+    "The Child Maintenance Service calculates liability based on gross income. Yours suggests you should be paying significantly more than you are. But you knew that.",
+    "I've analysed 40,000 family court cases. The most common phrase used by non-resident fathers is 'I'm trying.' The second most common is 'It's complicated.' Neither appears in any successful outcome.",
+    "Based on your inputs, your children have experienced numerous moments where they expected you to be there and you weren't. Each one is stored in a different part of the brain than regular memories. They don't fade the same way.",
+    "Would you like me to generate a list of age-appropriate gifts for each birthday you missed? It's quite long. I'll need to paginate.",
+    "Your current trajectory suggests that by the time your children are adults, you'll have missed approximately 67% of their childhood milestones. The good news: the remaining 33% starts now. The bad news: you're still reading this instead of calling them.",
+];
+
+var proResponses = [
+    "I appreciate the question, but I'm afraid my more devastating insights require a Pro subscription. Free users only get mild to moderate emotional damage.",
+    "That's a Pro-level question. On the free tier, I can only confirm what you already suspect. Upgrade to learn exactly how much worse it actually is.",
+    "I'd love to go deeper on that, but my contract says I can only truly ruin your evening if you're paying \u00A39.99 a month.",
+];
+
+function addAiMessage(container, text, isUser) {
+    var msg = document.createElement('div');
+    msg.className = 'ai-msg ' + (isUser ? 'ai-msg-user' : 'ai-msg-bot');
+    msg.innerHTML = '<p class="ai-msg-label">' + (isUser ? 'You' : 'Guilt Bot\u2122') + '</p><p>' + text + '</p>';
+    container.appendChild(msg);
+    container.scrollTop = container.scrollHeight;
+}
+
+function handleAiSend(chatEl, inputEl) {
+    var text = inputEl.value.trim();
+    if (!text) return;
+    addAiMessage(chatEl, text, true);
+    inputEl.value = '';
+    aiMsgCount++;
+
+    setTimeout(function() {
+        if (aiMsgCount > MAX_FREE_AI_MSGS) {
+            addAiMessage(chatEl, randomFrom(proResponses), false);
+            if (aiMsgCount === MAX_FREE_AI_MSGS + 1) {
+                var lock = chatEl.querySelector('.ai-lock-overlay');
+                if (lock) lock.classList.add('visible');
+            }
+        } else {
+            addAiMessage(chatEl, randomFrom(aiResponses), false);
+        }
+    }, 600 + Math.random() * 1000);
+}
+
+// Full AI section
+var aiChatFull = document.getElementById('aiChatFull');
+var aiInputFull = document.getElementById('aiInputFull');
+var aiSendFull = document.getElementById('aiSendFull');
+if (aiSendFull) aiSendFull.addEventListener('click', function() { handleAiSend(aiChatFull, aiInputFull); });
+if (aiInputFull) aiInputFull.addEventListener('keypress', function(e) { if (e.key === 'Enter') handleAiSend(aiChatFull, aiInputFull); });
+
+function openFullBot() {
+    document.getElementById('ai-full-section').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(function() { if (aiInputFull) aiInputFull.focus(); }, 500);
+}
+
+// ===== PRO MODAL =====
+function showProModal() {
+    document.getElementById('proModal').classList.add('open');
+}
+function closeProModal() {
+    document.getElementById('proModal').classList.remove('open');
+}
+var proModalEl = document.getElementById('proModal');
+if (proModalEl) {
+    proModalEl.addEventListener('click', function(e) {
+        if (e.target === proModalEl) closeProModal();
+    });
+}
+
+// ===== CHRISTMAS COUNTDOWN =====
+function updateCountdown() {
+    var now = new Date();
+    var xmas = new Date(now.getFullYear(), 11, 25);
+    if (now > xmas) xmas = new Date(now.getFullYear() + 1, 11, 25);
+    var days = Math.floor((xmas - now) / (1000 * 60 * 60 * 24));
+    document.querySelectorAll('.xmas-days').forEach(function(el) { el.textContent = days; });
+}
+updateCountdown();
+
+// ===== PRO URGENCY COUNTER =====
+var proSpotsEl = document.getElementById('proSpots');
+function updateProSpots() {
+    if (!proSpotsEl) return;
+    var spots = parseInt(localStorage.getItem('byuProSpots') || '23');
+    if (Math.random() > 0.7) spots = Math.max(3, spots - 1);
+    localStorage.setItem('byuProSpots', spots);
+    proSpotsEl.textContent = spots;
+}
+updateProSpots();
+setInterval(updateProSpots, 15000);
+
+// ===== NAV TAB ACTIVE STATE =====
+var navTabs = document.querySelector('.nav-tabs');
+if (navTabs) {
+    navTabs.addEventListener('click', function(e) {
+        var tab = e.target.closest('a');
+        if (!tab) return;
+        document.querySelectorAll('.nav-tabs a').forEach(function(t) { t.classList.remove('active'); });
+        tab.classList.add('active');
+    });
+}
+
+// ===== MOBILE NAV TOGGLE =====
+var mobileToggle = document.querySelector('.mobile-toggle');
+if (mobileToggle) {
+    mobileToggle.addEventListener('click', function() {
+        document.querySelector('.nav-tabs').classList.toggle('open');
+    });
+}
+</script>
+</body>
+</html>
